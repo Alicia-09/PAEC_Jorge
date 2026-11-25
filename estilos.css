@@ -1,0 +1,27 @@
+body {
+    background-color: #fce2d9;
+    font-family: Georgia, serif;
+}
+
+.navbar-brand,
+.nav-link {
+    color: #67263e;
+}
+
+.nav-link {
+    font-size: 13px;
+}
+
+.titulo {
+    color: #67263e;
+}
+
+.descripcion {
+    color: #795b60;
+    max-width: 430px;
+}
+
+.imagen {
+    width: 100%;
+    min-height: 350px;
+}
