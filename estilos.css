@@ -1,27 +1,93 @@
 body {
-    background-color: #fce2d9;
-    font-family: Georgia, serif;
+    background-color: #E8F4F5;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+    background-color: #D5E9ED;
 }
 
 .navbar-brand,
 .nav-link {
-    color: #67263e;
+    color: #315C75;
 }
 
 .nav-link {
     font-size: 13px;
+    font-weight: 500;
+}
+
+.portada {
+    min-height: 650px;
 }
 
 .titulo {
-    color: #67263e;
+    color: #315C75;
+    font-weight: 800;
+    line-height: 0.95;
 }
 
-.descripcion {
-    color: #795b60;
-    max-width: 430px;
+.orden-izquierdo {
+    transform: translateY(-150px);
 }
 
-.imagen {
+.columna-gif {
+    position: relative;
+    z-index: 1;
+}
+
+.gif {
+    width: 160%;
+    margin-left: -30%;
+    margin-top: -15%;
+}
+
+.gif img {
     width: 100%;
-    min-height: 350px;
+    max-width: none;
+    height: auto;
+}
+
+.orden-izquierdo,
+.orden-derecho {
+    position: relative;
+    z-index: 2;
+}
+
+.introduccion {
+    color: #496575;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+
+    .portada {
+        min-height: auto;
+        text-align: center;
+    }
+
+    .orden-izquierdo,
+    .orden-derecho {
+        margin-top: 25px;
+        transform: none;
+    }
+
+    .orden-derecho h1 {
+        font-size: 40px;
+    }
+
+    .gif {
+        width: 100%;
+        margin: 20px auto;
+    }
+
+    .titulo {
+        font-size: 40px;
+    }
+
+    .introduccion {
+        max-width: 400px;
+    }
+
 }
