@@ -47,7 +47,7 @@
         </div>
     </div>
 
-    <form action="#" method="post">
+    <form id="formularioCuestionario" action="php/guardar_respuestas.php" method="POST">
 
         <div class="bloque mb-4">
             <span class="small fw-semibold text-uppercase">Bloque 01</span>
@@ -61,10 +61,10 @@
                 <p class="fw-medium mb-0">Me he sentido con poca energía, cansado/a o fatigado/a sin un motivo físico claro.</p>
             </div>
             <div class="row row-cols-2 row-cols-md-4 g-2">
-                <div class="col"><input class="btn-check" type="radio" name="q1" id="q1a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1a"><strong>0</strong><span>Nunca</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q1" id="q1b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1b"><strong>1</strong><span>Varios días</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q1" id="q1c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1c"><strong>2</strong><span>Más de la mitad</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q1" id="q1d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1d"><strong>3</strong><span>Casi todos los días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta1" id="pregunta1_0" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1a"><strong>0</strong><span>Nunca</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta1" id="pregunta1_1" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1b"><strong>1</strong><span>Varios días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta1" id="pregunta1_2" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1c"><strong>2</strong><span>Más de la mitad</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta1" id="pregunta1_3" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q1d"><strong>3</strong><span>Casi todos los días</span></label></div>
             </div>
         </div>
 
@@ -74,10 +74,10 @@
                 <p class="fw-medium mb-0">He sentido poco interés o placer al hacer las actividades que normalmente disfruto.</p>
             </div>
             <div class="row row-cols-2 row-cols-md-4 g-2">
-                <div class="col"><input class="btn-check" type="radio" name="q2" id="q2a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2a"><strong>0</strong><span>Nunca</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q2" id="q2b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2b"><strong>1</strong><span>Varios días</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q2" id="q2c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2c"><strong>2</strong><span>Más de la mitad</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q2" id="q2d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2d"><strong>3</strong><span>Casi todos los días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta2" id="pregunta2a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2a"><strong>0</strong><span>Nunca</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta2" id="pregunta2b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2b"><strong>1</strong><span>Varios días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta2" id="pregunta2c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2c"><strong>2</strong><span>Más de la mitad</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta2" id="pregunta2d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q2d"><strong>3</strong><span>Casi todos los días</span></label></div>
             </div>
         </div>
 
@@ -87,10 +87,10 @@
                 <p class="fw-medium mb-0">Me he sentido desanimado/a, triste o con sensación de vacío.</p>
             </div>
             <div class="row row-cols-2 row-cols-md-4 g-2">
-                <div class="col"><input class="btn-check" type="radio" name="q3" id="q3a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q3a"><strong>0</strong><span>Nunca</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q3" id="q3b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q3b"><strong>1</strong><span>Varios días</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q3" id="q3c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q3c"><strong>2</strong><span>Más de la mitad</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q3" id="q3d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q3d"><strong>3</strong><span>Casi todos los días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta3" id="pregunta3a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta3a"><strong>0</strong><span>Nunca</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta3" id="pregunta3b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta3b"><strong>1</strong><span>Varios días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta3" id="pregunta3c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta3c"><strong>2</strong><span>Más de la mitad</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta3" id="pregunta3d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta3d"><strong>3</strong><span>Casi todos los días</span></label></div>
             </div>
         </div>
 
@@ -106,10 +106,10 @@
                 <p class="fw-medium mb-0">Me he sentido nervioso/a, ansioso/a o con los nervios de punta.</p>
             </div>
             <div class="row row-cols-2 row-cols-md-4 g-2">
-                <div class="col"><input class="btn-check" type="radio" name="q4" id="q4a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q4a"><strong>0</strong><span>Nunca</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q4" id="q4b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q4b"><strong>1</strong><span>Varios días</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q4" id="q4c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q4c"><strong>2</strong><span>Más de la mitad</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q4" id="q4d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q4d"><strong>3</strong><span>Casi todos los días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta4" id="pregunta4a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta4a"><strong>0</strong><span>Nunca</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta4" id="pregunta4b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta4b"><strong>1</strong><span>Varios días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta4" id="pregunta4c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta4c"><strong>2</strong><span>Más de la mitad</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta4" id="pregunta4d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta4d"><strong>3</strong><span>Casi todos los días</span></label></div>
             </div>
         </div>
 
@@ -119,10 +119,10 @@
                 <p class="fw-medium mb-0">No he podido dejar de preocuparme o controlar mis pensamientos negativos.</p>
             </div>
             <div class="row row-cols-2 row-cols-md-4 g-2">
-                <div class="col"><input class="btn-check" type="radio" name="q5" id="q5a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q5a"><strong>0</strong><span>Nunca</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q5" id="q5b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q5b"><strong>1</strong><span>Varios días</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q5" id="q5c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q5c"><strong>2</strong><span>Más de la mitad</span></label></div>
-                <div class="col"><input class="btn-check" type="radio" name="q5" id="q5d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="q5d"><strong>3</strong><span>Casi todos los días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta5" id="pregunta5a" value="0"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta5a"><strong>0</strong><span>Nunca</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta5" id="pregunta5b" value="1"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta5b"><strong>1</strong><span>Varios días</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta5" id="pregunta5c" value="2"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta5c"><strong>2</strong><span>Más de la mitad</span></label></div>
+                <div class="col"><input class="btn-check" type="radio" name="pregunta5" id="pregunta5d" value="3"><label class="respuesta d-flex flex-column text-center justify-content-center" for="pregunta5d"><strong>3</strong><span>Casi todos los días</span></label></div>
             </div>
         </div>
 
@@ -198,7 +198,7 @@
         </div>
 
         <div class="text-center">
-            <button type="button" class="btn btn-lg px-5 py-3 text-white" style="background-color:#315C75; border-radius:12px;">
+            <button type="submit" class="btn btn-lg px-5 py-3 text-white" style="background-color:#315C75; border-radius:12px;">
                 Enviar cuestionario
             </button>
             <p class="small text-secondary mt-3">Tus respuestas merecen ser escuchadas.</p>
