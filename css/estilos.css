@@ -1,6 +1,7 @@
 body {
-    background-color: #E8F4F5;
+    background-color: #FFF0C2;
     font-family: 'Poppins', sans-serif;
+    
 }
 
 .navbar {
@@ -37,9 +38,9 @@ body {
 }
 
 .gif {
-    width: 160%;
+    width: 150%;
     margin-left: -30%;
-    margin-top: -15%;
+    margin-top: -10%;
 }
 
 .gif img {
