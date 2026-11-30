@@ -8,6 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
@@ -22,10 +23,14 @@
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link mx-2" href="#inicio">INICIO</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="#informacion">CONOCE</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="#videos">VIDEOS</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2" href="#cuestionario">CUESTIONARIO</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#inicio"><i class="fa-solid fa-house"></i>
+                            INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#informacion"><i
+                                class="fa-solid fa-magnifying-glass"></i> CONOCE</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#videos"><i class="fa-brands fa-youtube"></i>
+                            VIDEOS</a></li>
+                    <li class="nav-item"><a class="nav-link mx-2" href="#cuestionario"><i
+                                class="fa-regular fa-circle-question"></i> CUESTIONARIO</a></li>
                 </ul>
             </div>
         </div>
@@ -61,73 +66,67 @@
     <section id="informacion" class="seccion-informacion py-5">
         <div class="container">
             <div class="text-center mb-5">
-                <span class="badge rounded-pill text-bg-info px-3 py-2">CONÓCETE MEJOR</span>
+                <span class="etiqueta etiqueta-morada">CONOCETE MEJOR</span>
                 <h2 class="titulo display-5 mt-3">Conecta con tus emociones</h2>
                 <p class="introduccion mx-auto">
                     Comprender lo que sientes es parte de conocerte.
                     Descubre algunos aspectos importantes de tu bienestar emocional.
                 </p>
             </div>
-        </div>
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700" class="card-img-top"
-                        alt="Expresión de emociones">
-                    <div class="card-body p-4">
-                        <span class="badge text-bg-info mb-3">01 · EMOCIONES</span>
-                        <h5 class="titulo fw-bold">Reconoce lo que sientes</h5>
-                        <p class="text-secondary">
-                            Las emociones son respuestas naturales. Identificarlas y expresarlas ayuda a comprender
-                            mejor nuestras experiencias.
-                        </p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <img src="img/emociones.png" class="card-img-top" alt="Expresión de emociones">
+                        <div class="card-body p-4">
+                            <span class="etiqueta etiqueta-rosa mb-3">01 · EMOCIONES</span>
+                            <h5 class="titulo fw-bold">Reconoce lo que sientes</h5>
+                            <p class="text-secondary">
+                                Las emociones son respuestas naturales. Identificarlas y expresarlas ayuda a comprender
+                                mejor nuestras experiencias.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <img src="img/estres.jpg" class="card-img-top" alt="Momento de tranquilidad">
+                        <div class="card-body p-4">
+                            <span class="etiqueta etiqueta-amarilla mb-3">02 · AUTOCUIDADO</span>
+                            <h5 class="titulo fw-bold">Maneja el estrés</h5>
+                            <p class="text-secondary">
+                                Organizar tus actividades, descansar y pedir apoyo son formas saludables de afrontar las
+                                presiones cotidianas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <img src="img/relaciones.jpg" class="card-img-top" alt="Amistades compartiendo">
+                        <div class="card-body p-4">
+                            <span class="etiqueta etiqueta-verde mb-3">03 · RELACIONES</span>
+                            <h5 class="titulo fw-bold">Construye relaciones sanas</h5>
+                            <p class="text-secondary">
+                                La comunicación, el respeto y la confianza ayudan a crear relaciones donde puedes
+                                expresarte
+                                y sentirte escuchado.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700" class="card-img-top"
-                        alt="Momento de tranquilidad">
-                    <div class="card-body p-4">
-                        <span class="badge text-bg-primary mb-3">02 · AUTOCUIDADO</span>
-                        <h5 class="titulo fw-bold">Maneja el estrés</h5>
-                        <p class="text-secondary">
-                            Organizar tus actividades, descansar y pedir apoyo son formas saludables de afrontar las
-                            presiones cotidianas.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700" class="card-img-top"
-                        alt="Amistades compartiendo">
-                    <div class="card-body p-4">
-                        <span class="badge text-bg-info mb-3">03 · RELACIONES</span>
-                        <h5 class="titulo fw-bold">Construye relaciones sanas</h5>
-                        <p class="text-secondary">
-                            La comunicación, el respeto y la confianza ayudan a crear relaciones donde puedes expresarte
-                            y sentirte escuchado.
-                        </p>
-                    </div>
-                </div>
-            </div>
         </div>
 
-        <div class="text-center mt-4">
-            <a href="https://www.unicef.org/mexico/" target="_blank" class="btn btn-outline-primary rounded-pill px-4">
-                Descubre más
-            </a>
-        </div>
     </section>
 
     <section id="videos" class="seccion-videos py-5">
         <div class="container">
             <div class="text-center mb-5">
-                <span class="badge rounded-pill text-bg-primary px-3 py-2">APRENDE Y DESCUBRE</span>
+                <span class="etiqueta etiqueta-azul">APRENDE Y DESCUBRE</span>
                 <h2 class="titulo display-5 mt-3">Un momento para aprender</h2>
                 <p class="introduccion">Refuerza lo que sabes con estos videos educativos.</p>
             </div>
@@ -186,13 +185,13 @@
 
                 <button class="carousel-control-prev" type="button" data-bs-target="#carruselVideos"
                     data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon bg-primary rounded-circle p-3"></span>
+                    <span class="carousel-control-prev-icon control-carrusel rounded-circle p-3"></span>
                     <span class="visually-hidden">Anterior</span>
                 </button>
 
                 <button class="carousel-control-next" type="button" data-bs-target="#carruselVideos"
                     data-bs-slide="next">
-                    <span class="carousel-control-next-icon bg-primary rounded-circle p-3"></span>
+                    <span class="carousel-control-next-icon control-carrusel rounded-circle p-3"></span>
                     <span class="visually-hidden">Siguiente</span>
                 </button>
 
@@ -212,7 +211,7 @@
         <div class="container">
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
-                    <span class="badge rounded-pill text-bg-info px-3 py-2">TU VOZ CUENTA</span>
+                    <span class="etiqueta etiqueta-morada">TU VOZ CUENTA</span>
                     <h2 class="titulo display-5 mt-3">¿Cómo es tu bienestar emocional?</h2>
 
                     <p class="introduccion">
@@ -233,13 +232,13 @@
                         es un diagnóstico psicológico.
                     </p>
 
-                    <a href="cuestionario.html" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
-                        Comenzar cuestionario 
+                    <a href="cuestionario.html" class="btn btn-cuestionario btn-lg rounded-pill px-5 shadow-sm">
+                        Comenzar cuestionario
                     </a>
                 </div>
 
                 <div class="col-lg-5">
-                    <div class="bg-info-subtle rounded-5 p-5 text-center shadow-sm">
+                    <div class="caja-opinion rounded-5 p-5 text-center shadow-sm">
                         <div class="display-1 mb-3">💬</div>
                         <h3 class="titulo fw-bold">Tu opinión importa</h3>
                         <p class="text-secondary mb-0">

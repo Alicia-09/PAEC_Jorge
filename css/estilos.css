@@ -1,21 +1,37 @@
 
+:root {
+    --rosa: #f998b3;
+    --verde: #cbda73;
+    --azul: #75adfa;
+    --menta: #95d7b5;
+    --morado: #7464d5;
+    --amarillo: #fdd578;
+    --naranja: #fa9961;
+    --crema: #fce4b5;
+    --texto: #192756;
+}
+
 body {
-    background-color: #FFF0C2;
+    background-color: var(--crema);
     font-family: 'Poppins', sans-serif;
 }
 
 .navbar {
-    background-color: #FFFDF7;
+    background-color: white;
 }
 
 .navbar-brand,
 .nav-link {
-    color: #26356D;
+    color: var(--texto);
 }
 
 .nav-link {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: var(--morado);
 }
 
 .portada {
@@ -36,9 +52,13 @@ body {
 }
 
 .titulo {
-    color: #26356D;
+    color: var(--texto);
     font-weight: 800;
     line-height: 0.95;
+}
+
+.text-secondary {
+    color: var(--texto) !important;
 }
 
 .orden-izquierdo {
@@ -73,21 +93,21 @@ body {
 }
 
 .introduccion {
-    color: #26356D;
+    color: var(--texto);
     font-size: 15px;
     line-height: 1.6;
 }
 
 .seccion-informacion {
-    background-color: #E2F1E9;
+    background-color: var(--menta);
 }
 
 .seccion-videos {
-    background-color: #E5E0F3;
+    background-color: var(--amarillo);
 }
 
 .seccion-cuestionario {
-    background-color: #F9E1E8;
+    background-color: var(--rosa);
 }
 
 .card-img-top {
@@ -95,21 +115,99 @@ body {
     object-fit: cover;
 }
 
+/* Etiquetas de colores */
+
+.etiqueta {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.etiqueta-rosa {
+    background-color: var(--rosa);
+    color: var(--morado);
+}
+
+.etiqueta-verde {
+    background-color: var(--verde);
+    color: var(--morado);
+}
+
+.etiqueta-azul {
+    background-color: var(--azul);
+    color: white;
+}
+
+.etiqueta-menta {
+    background-color: var(--menta);
+    color: var(--morado);
+}
+
+.etiqueta-morada {
+    background-color: var(--morado);
+    color: white;
+}
+
+.etiqueta-amarilla {
+    background-color: var(--amarillo);
+    color: var(--morado);
+}
+
+.etiqueta-naranja {
+    background-color: var(--naranja);
+    color: var(--morado);
+}
+
+/* Botones */
+
+.btn-cuestionario {
+    background-color: var(--morado);
+    color: white;
+    border: none;
+}
+
+.btn-cuestionario:hover {
+    background-color: var(--azul);
+    color: var(--morado);
+}
+
+/* Tarjeta de opinión */
+
+.caja-opinion {
+    background-color: var(--menta);
+}
+
+/* Carrusel */
+
+.control-carrusel {
+    background-color: var(--morado);
+    border-radius: 50%;
+    padding: 15px;
+}
+
+.carousel-indicators [data-bs-target] {
+    background-color: var(--morado);
+}
+
+/* Cuestionario */
+
 .encabezado {
-    background: linear-gradient(135deg, #26356D, #A58BD4);
+    background: var(--morado);
     color: white;
     border-radius: 0 0 45px 45px;
 }
 
 .pregunta {
     background: white;
-    border: 1px solid #F3DFAE;
+    border: 1px solid var(--crema);
     border-radius: 18px;
 }
 
 .numero {
-    background: #FCE2A0;
-    color: #26356D;
+    background: var(--amarillo);
+    color: var(--texto);
     width: 38px;
     height: 38px;
     display: grid;
@@ -120,8 +218,8 @@ body {
 }
 
 .respuesta {
-    border: 1px solid #E9D59E;
-    color: #26356D;
+    border: 1px solid var(--morado);
+    color: var(--texto);
     border-radius: 12px;
     padding: 12px 5px;
     font-size: 13px;
@@ -130,22 +228,22 @@ body {
 }
 
 .respuesta:hover {
-    background-color: #FFF0C2;
+    background-color: var(--crema);
 }
 
 .btn-check:checked + .respuesta {
-    background-color: #26356D;
+    background-color: var(--morado);
     color: white;
-    border-color: #26356D;
+    border-color: var(--morado);
 }
 
 .bloque {
-    border-left: 5px solid #80B8A5;
+    border-left: 5px solid var(--menta);
     padding-left: 15px;
 }
 
 .nota {
-    background: #FCE2A0;
+    background: var(--amarillo);
     border-radius: 16px;
 }
 
