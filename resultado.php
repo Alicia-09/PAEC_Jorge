@@ -9,10 +9,11 @@ if (!isset($_SESSION["token_resultado"])) {
     die("No hay ningún resultado disponible.");
 }
 
-// Buscar el resultado del participante
+// Buscar las respuestas del participante
 $token = $_SESSION["token_resultado"];
 
-$sql = "SELECT puntaje_total, nivel_bienestar
+$sql = "SELECT pregunta1, pregunta2, pregunta3, pregunta4, pregunta5,
+               pregunta6, pregunta7, pregunta8, pregunta9, pregunta10
         FROM participantes
         WHERE token_resultado = ?";
 
@@ -27,26 +28,11 @@ $resultado = mysqli_stmt_get_result($consulta);
 $datos = mysqli_fetch_assoc($resultado);
 
 if (!$datos) {
-    die("No se encontró el resultado.");
+    die("No se encontraron las respuestas.");
 }
 
-// Obtener puntaje y nivel
-$puntaje = $datos["puntaje_total"];
-$nivel = $datos["nivel_bienestar"];
-
-// Interpretación del resultado
-if ($puntaje <= 7) {
-    $interpretacion = "Tu resultado indica un bienestar emocional estable. Continúa cuidando tus hábitos y manteniendo actividades que te hagan sentir bien.";
-
-} elseif ($puntaje <= 14) {
-    $interpretacion = "Tu resultado refleja un malestar leve. Puede ser útil prestar atención al descanso, organizar tus actividades y dedicar tiempo al autocuidado.";
-
-} elseif ($puntaje <= 21) {
-    $interpretacion = "Tu resultado refleja un malestar moderado. Considera hablar con alguien de confianza y buscar orientación psicológica si lo necesitas.";
-
-} else {
-    $interpretacion = "Tu resultado refleja un malestar alto. Es recomendable buscar apoyo de un profesional de salud mental y hablar con una persona adulta de confianza.";
-}
+// Preparar las respuestas para JavaScript
+$respuestas = array_map("intval", array_values($datos));
 
 ?>
 
@@ -58,7 +44,6 @@ if ($puntaje <= 7) {
     <title>Mi resultado</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
@@ -75,7 +60,7 @@ if ($puntaje <= 7) {
 
             <h2 class="mb-3">Tu puntaje</h2>
 
-            <h1 id="puntaje"><?php echo $puntaje; ?></h1>
+            <h1 id="puntaje">0</h1>
             <p>de 30 puntos</p>
 
             <div class="my-4">
@@ -100,20 +85,15 @@ if ($puntaje <= 7) {
                 <div class="mt-4 p-3 rounded-3" style="background-color: #E8F4F5;">
 
                     <strong>Tu rango de bienestar:</strong>
-
-                    <h5 class="mt-2 mb-0">
-                        <?php echo htmlspecialchars($nivel); ?>
-                    </h5>
+                    <h5 class="mt-2 mb-0" id="nivelRango"></h5>
 
                 </div>
 
             </div>
 
-            <h3 class="mt-3"><?php echo htmlspecialchars($nivel); ?></h3>
+            <h3 class="mt-3" id="nivelTitulo"></h3>
 
-            <p class="mt-3">
-                <?php echo htmlspecialchars($interpretacion); ?>
-            </p>
+            <p class="mt-3" id="interpretacion"></p>
 
             <p class="small text-secondary mt-3">
                 Este cuestionario ofrece una orientación general y no sustituye una evaluación profesional.
@@ -126,6 +106,10 @@ if ($puntaje <= 7) {
         </div>
 
     </div>
+    <script>
+        const respuestasUsuario = <?php echo json_encode($respuestas); ?>;
+    </script>
 
+    <script src="js/resultado.js"></script>
 </body>
 </html>
