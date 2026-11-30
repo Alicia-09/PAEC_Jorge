@@ -14,7 +14,9 @@
 <body>
     <nav class="navbar navbar-expand-lg shadow-sm sticky-top">
         <div class="container">
-            <a class="navbar-brand fs-2 fw-bold" href="#">logo</a>
+            <a class="navbar-brand me-auto" href="#inicio">
+                <img src="img/Logo Emociones.png" alt="Logo" width="200">
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -29,39 +31,43 @@
         </div>
     </nav>
 
-    <section class="container py-5">
-        <div class="row align-items-center portada pb-5">
+    <section id="inicio" class="portada">
+        <div class="container py-5">
+            <div class="row align-items-center pb-5">
 
-            <div class="col-lg-3 col-md-3 orden-izquierdo text-end">
-                <h2 class="fs-3 fw-bold titulo">TUS</h2>
-                <h1 class="display-3 fw-bold titulo">EMOCIO<br>NES</h1>
-            </div>
-            <div class="col-lg-6 col-md-6 columna-gif">
-                <div class="gif">
-                    <img src="img/inicio4.gif" alt="Bienestar emocional" class="img-fluid">
+                <div class="col-lg-3 col-md-3 orden-izquierdo text-end">
+                    <h2 class="fs-3 fw-bold titulo">TUS</h2>
+                    <h1 class="display-3 fw-bold titulo">EMOCIO<br>NES</h1>
                 </div>
-            </div>
-            <div class="col-lg-3 col-md-3 orden-derecho">
-                <h2 class="fs-3 fw-bold titulo">TU</h2>
-                <h1 class="display-3 fw-bold titulo">BIENES<br>TAR</h1>
-                <p class="introduccion mt-3">
-                    ¿Cómo te sientes? Tu opinión importa.
-                    Participa en nuestras encuestas y
-                    ayúdanos a conocer cómo viven los
-                    adolescentes su bienestar emocional.
-                </p>
+                <div class="col-lg-6 col-md-6 columna-gif">
+                    <div class="gif">
+                        <img src="img/inicio4.gif" alt="Bienestar emocional" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 orden-derecho">
+                    <h2 class="fs-3 fw-bold titulo">TU</h2>
+                    <h1 class="display-3 fw-bold titulo">BIENES<br>TAR</h1>
+                    <p class="introduccion mt-3">
+                        ¿Cómo te sientes? Tu opinión importa.
+                        Participa en nuestras encuestas y
+                        ayúdanos a conocer cómo viven los
+                        adolescentes su bienestar emocional.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="informacion" class="container py-5">
-        <div class="text-center mb-5">
-            <span class="badge rounded-pill text-bg-info px-3 py-2">CONÓCETE MEJOR</span>
-            <h2 class="titulo display-5 mt-3">Conecta con tus emociones</h2>
-            <p class="introduccion mx-auto">
-                Comprender lo que sientes es parte de conocerte.
-                Descubre algunos aspectos importantes de tu bienestar emocional.
-            </p>
+    <section id="informacion" class="seccion-informacion py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge rounded-pill text-bg-info px-3 py-2">CONÓCETE MEJOR</span>
+                <h2 class="titulo display-5 mt-3">Conecta con tus emociones</h2>
+                <p class="introduccion mx-auto">
+                    Comprender lo que sientes es parte de conocerte.
+                    Descubre algunos aspectos importantes de tu bienestar emocional.
+                </p>
+            </div>
         </div>
 
         <div class="row g-4">
@@ -118,7 +124,7 @@
         </div>
     </section>
 
-    <section id="videos" class="py-5" style="background-color:#DCEBF5">
+    <section id="videos" class="seccion-videos py-5">
         <div class="container">
             <div class="text-center mb-5">
                 <span class="badge rounded-pill text-bg-primary px-3 py-2">APRENDE Y DESCUBRE</span>
@@ -202,40 +208,44 @@
         </div>
     </section>
 
-    <section id="cuestionario" class="container py-5">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-                <span class="badge rounded-pill text-bg-info px-3 py-2">TU VOZ CUENTA</span>
-                <h2 class="titulo display-5 mt-3">¿Cómo es tu bienestar emocional?</h2>
+    <section id="cuestionario" class="seccion-cuestionario py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge rounded-pill text-bg-info px-3 py-2">TU VOZ CUENTA</span>
+                    <h2 class="titulo display-5 mt-3">¿Cómo es tu bienestar emocional?</h2>
 
-                <p class="introduccion">
-                    Queremos conocer cómo viven los adolescentes sus emociones y qué aspectos forman parte de su
-                    bienestar emocional.
-                </p>
-
-                <p class="text-secondary">
-                    Este cuestionario tiene como objetivo recopilar opiniones y conocer las experiencias de los
-                    adolescentes. Tus respuestas nos ayudarán a comprender mejor este tema y generar conciencia sobre su
-                    importancia.
-                </p>
-
-                <p class="small text-secondary">
-                    No existen respuestas buenas o malas. Contesta con sinceridad. Este cuestionario es informativo, no
-                    es un diagnóstico psicológico.
-                </p>
-
-                <a href="cuestionario.html" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
-                    Comenzar cuestionario →
-                </a>
-            </div>
-
-            <div class="col-lg-5">
-                <div class="bg-info-subtle rounded-5 p-5 text-center shadow-sm">
-                    <div class="display-1 mb-3">💬</div>
-                    <h3 class="titulo fw-bold">Tu opinión importa</h3>
-                    <p class="text-secondary mb-0">
-                        Un espacio para expresarte, reflexionar y darle importancia a lo que sientes.
+                    <p class="introduccion">
+                        Queremos conocer cómo viven los adolescentes sus emociones y qué aspectos forman parte de su
+                        bienestar emocional.
                     </p>
+
+                    <p class="text-secondary">
+                        Este cuestionario tiene como objetivo recopilar opiniones y conocer las experiencias de los
+                        adolescentes. Tus respuestas nos ayudarán a comprender mejor este tema y generar conciencia
+                        sobre su
+                        importancia.
+                    </p>
+
+                    <p class="small text-secondary">
+                        No existen respuestas buenas o malas. Contesta con sinceridad. Este cuestionario es informativo,
+                        no
+                        es un diagnóstico psicológico.
+                    </p>
+
+                    <a href="cuestionario.html" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                        Comenzar cuestionario 
+                    </a>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="bg-info-subtle rounded-5 p-5 text-center shadow-sm">
+                        <div class="display-1 mb-3">💬</div>
+                        <h3 class="titulo fw-bold">Tu opinión importa</h3>
+                        <p class="text-secondary mb-0">
+                            Un espacio para expresarte, reflexionar y darle importancia a lo que sientes.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
