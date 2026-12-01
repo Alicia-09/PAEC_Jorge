@@ -194,20 +194,65 @@ body {
 /* Cuestionario */
 
 .encabezado {
-    background: var(--morado);
+    background: linear-gradient(135deg, #26356D, #A58BD4);
     color: white;
     border-radius: 0 0 45px 45px;
 }
 
+.texto-encabezado {
+    max-width: 600px;
+}
+
+.contenido-cuestionario{
+    max-width: 900px;
+}
+
+/* ENCABEZADOS DE LOS BLOQUES */
+
+.bloque {
+    background-color: transparent;
+    padding-left: 15px;
+    border-left: 5px solid;
+    color: #42495B;
+}
+
+.bloque-azul .bloque {
+    border-color: #8298B5;
+}
+
+.bloque-rosa .bloque {
+    border-color: #C493A2;
+}
+
+.bloque-menta .bloque {
+    border-color: #83A995;
+}
+
+
+/* TARJETAS DE PREGUNTAS */
+
 .pregunta {
-    background: white;
-    border: 1px solid var(--crema);
+    border: 1px solid #E5E2DE;
     border-radius: 18px;
 }
 
+.bloque-azul .pregunta {
+    background-color: #E7ECF3;
+}
+
+.bloque-rosa .pregunta {
+    background-color: #F1E6E9;
+}
+
+.bloque-menta .pregunta {
+    background-color: #E6EEE8;
+}
+
+
+/* NÚMEROS DE LAS PREGUNTAS */
+
 .numero {
-    background: var(--amarillo);
-    color: var(--texto);
+    background-color: white;
     width: 38px;
     height: 38px;
     display: grid;
@@ -217,9 +262,24 @@ body {
     flex-shrink: 0;
 }
 
+.bloque-azul .numero {
+    color: #75adfa;
+}
+
+.bloque-rosa .numero {
+    color: #f998b3;
+}
+
+.bloque-menta .numero {
+    color: #95d7b5;
+}
+
+/* RESPUESTAS */
+
 .respuesta {
-    border: 1px solid var(--morado);
-    color: var(--texto);
+    background-color: white;
+    border: 1px solid #E2E2E2;
+    color: #35415c;
     border-radius: 12px;
     padding: 12px 5px;
     font-size: 13px;
@@ -228,23 +288,45 @@ body {
 }
 
 .respuesta:hover {
-    background-color: var(--crema);
+    background-color: #F8F8F8;
 }
 
-.btn-check:checked + .respuesta {
-    background-color: var(--morado);
+
+/* RESPUESTA SELECCIONADA */
+
+.bloque-azul .btn-check:checked + .respuesta {
+    background-color: #557FC4;
     color: white;
-    border-color: var(--morado);
+    border-color: #557FC4;
 }
 
-.bloque {
-    border-left: 5px solid var(--menta);
-    padding-left: 15px;
+.bloque-rosa .btn-check:checked + .respuesta {
+    background-color: #C75F83;
+    color: white;
+    border-color: #C75F83;
+}
+
+.bloque-menta .btn-check:checked + .respuesta {
+    background-color: #4E9876;
+    color: white;
+    border-color: #4E9876;
 }
 
 .nota {
     background: var(--amarillo);
     border-radius: 16px;
+}
+
+.btn-enviar {
+    background-color: #555B83;
+    color: white;
+    border: none;
+    border-radius: 12px;
+}
+
+.btn-enviar:hover {
+    background-color: #414667;
+    color: white;
 }
 
 @media (max-width: 767px) {
