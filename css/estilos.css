@@ -196,7 +196,6 @@ body {
 .encabezado {
     background: linear-gradient(135deg, #26356D, #A58BD4);
     color: white;
-    border-radius: 0 0 45px 45px;
 }
 
 .texto-encabezado {
