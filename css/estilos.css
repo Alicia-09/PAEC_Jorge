@@ -7,8 +7,14 @@
     --morado: #7464d5;
     --amarillo: #fdd578;
     --naranja: #fa9961;
-    --crema: #fce4b5;
+    --crema: #fdf6cb;
     --texto: #192756;
+
+    --morado-oscuro: #452477;
+    --morado-profundo: #6844B8;
+    --morado-medio: #8966D9;
+    --morado-suave: #C5AEF5;
+    --morado-claro: #E9DFFF;
 }
 
 body {
@@ -103,11 +109,19 @@ body {
 }
 
 .seccion-videos {
-    background-color: var(--amarillo);
+    background-image: url("../img/fondo_video.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--texto);
 }
 
 .seccion-cuestionario {
-    background-color: var(--rosa);
+    background-color: var(--verde);
+}
+
+.seccion-estadisticas {
+    background-color: var(--amarillo);
 }
 
 .card-img-top {
@@ -170,13 +184,13 @@ body {
 
 .btn-cuestionario:hover {
     background-color: var(--azul);
-    color: var(--morado);
+    color: white;
 }
 
 /* Tarjeta de opinión */
 
 .caja-opinion {
-    background-color: var(--menta);
+    background-color: var(--crema);
 }
 
 /* Carrusel */
@@ -192,22 +206,28 @@ body {
 }
 
 .encabezado {
-    background-image: url("../img/fondo_cuestionario2.jpeg");
-    background-size: cover;
+    background-image: url("../img/fondo_cuestionario1.png");
+    background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    color: #315C75;
+    color: var(--texto);
+}
+
+.nota {
+    background: var(--morado-claro);
+    border-radius: 16px;
+    color: var(--morado-oscuro);
 }
 
 .pregunta {
     background: white;
-    border: 1px solid #d5e9ed;
+    border: 1px solid var(--morado-suave);
     border-radius: 18px;
 }
 
 .numero {
-    background: #D5E9ED;
-    color: #315C75;
+    background: var(--morado-profundo);
+    color: white;
     width: 38px;
     height: 38px;
     display: grid;
@@ -218,8 +238,8 @@ body {
 }
 
 .respuesta {
-    border: 1px solid #c5dce1;
-    color: #496575;
+    border: 1px solid var(--morado-suave);
+    color: var(--morado-oscuro);
     border-radius: 12px;
     padding: 12px 5px;
     font-size: 13px;
@@ -228,25 +248,158 @@ body {
 }
 
 .respuesta:hover {
-    background-color: #E8F4F5;
+    background-color: var(--morado-claro);
 }
 
 .btn-check:checked + .respuesta {
-    background-color: #315C75;
+    background-color: var(--morado-profundo);
     color: white;
-    border-color: #315C75;
+    border-color: var(--morado-profundo);
 }
 
 .bloque {
-    border-left: 5px solid #5C9BA8;
+    border-left: 5px solid var(--morado-medio);
     padding-left: 15px;
 }
 
-.nota {
-    background: var(--naranja);
+.btn-morado {
+    background: var(--morado-profundo);
     color: white;
-    border-radius: 16px;
+    border: none;
 }
+
+.btn-morado:hover {
+    background: var(--morado-oscuro);
+    color: white;
+}
+
+.btn-outline-morado {
+    color: var(--morado-profundo);
+    border-color: var(--morado-medio);
+}
+
+.btn-outline-morado:hover {
+    background: var(--morado-profundo);
+    color: white;
+}
+
+.tarjeta-estadistica,
+.tarjeta-grafica {
+    border: none;
+    border-radius: 20px;
+    background-color: white;
+}
+
+.tarjeta-estadistica {
+    border-bottom: 5px solid var(--menta);
+}
+
+.tarjeta-estadistica h2,
+.tarjeta-grafica h5 {
+    color: var(--texto);
+}
+
+.icono-estadistica {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    font-size: 22px;
+}
+
+.icono-rosa {
+    background-color: var(--rosa);
+    color: var(--texto);
+}
+
+.icono-azul {
+    background-color: var(--azul);
+    color: white;
+}
+
+.grafica-contenedor {
+    position: relative;
+    height: 300px;
+}
+
+.btn-estadisticas {
+    background-color: var(--azul);
+    color: white;
+    border: none;
+}
+
+.btn-estadisticas:hover {
+    background-color: var(--menta);
+    color: var(--texto);
+}
+
+
+/* Resultado individual */
+
+.resultado-principal,
+.resultado-mensaje {
+    max-width: 850px;
+    border: none;
+    border-radius: 25px;
+    background-color: white;
+}
+
+.resultado-icono {
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    border-radius: 30px;
+    background-color: var(--rosa);
+    color: var(--texto);
+    font-size: 40px;
+}
+
+.resultado-puntaje {
+    color: var(--texto);
+    font-size: 85px;
+}
+
+.resultado-informacion {
+    background-color: var(--crema);
+    min-height: 220px;
+}
+
+.resultado-informacion h3,
+.resultado-informacion h4 {
+    color: var(--texto);
+}
+
+.resultado-detalle-icono,
+.resultado-mensaje-icono {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background-color: var(--menta);
+    color: var(--texto);
+}
+
+.resultado-mensaje-icono {
+    width: 55px;
+    height: 55px;
+    font-size: 23px;
+    background-color: var(--amarillo);
+}
+
+.btn-resultado {
+    background-color: var(--azul);
+    color: white;
+    border: none;
+}
+
+.btn-resultado:hover {
+    background-color: var(--menta);
+    color: var(--texto);
+}
+
 
 
 

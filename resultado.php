@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -42,74 +43,130 @@ $respuestas = array_map("intval", array_values($datos));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi resultado</title>
-    
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
 
-    <div class="container py-5">
+    <main class="container py-5">
 
-        <div class="text-center mb-4">
-            <h1>Tu bienestar emocional</h1>
-            <p>Este es el resultado de tus respuestas.</p>
+        <!-- Encabezado -->
+        <div class="text-center mb-5">
+
+            <span class="etiqueta etiqueta-azul d-inline-block mb-3">
+                RESULTADO PERSONAL
+            </span>
+
+            <h1 class="fw-bold">¡Este es tu resultado!</h1>
+
+            <p class="text-secondary">
+                Conoce lo que reflejan tus respuestas sobre tu bienestar emocional.
+            </p>
+
         </div>
 
-        <div class="card shadow-sm mx-auto p-4 text-center" style="max-width: 600px; border-radius: 20px;">
+        <!-- Resultado principal -->
+        <div class="card resultado-principal shadow-sm mx-auto p-4 p-md-5">
 
-            <h2 class="mb-3">Tu puntaje</h2>
+            <div class="row align-items-center g-4">
 
-            <h1 id="puntaje">0</h1>
-            <p>de 30 puntos</p>
+                <!-- Puntaje -->
+                <div class="col-md-5 text-center">
 
-            <div class="my-4">
+                    <div class="resultado-icono mx-auto mb-3">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
 
-                <h5 class="mb-3">Escala de bienestar emocional</h5>
+                    <p class="text-secondary fw-semibold mb-1">
+                        TU PUNTAJE
+                    </p>
 
-                <div class="d-flex gap-1 mb-2">
-                    <div class="flex-fill rounded" style="height: 12px; background-color: #80B8A5;"></div>
-                    <div class="flex-fill rounded" style="height: 12px; background-color: #E6C878;"></div>
-                    <div class="flex-fill rounded" style="height: 12px; background-color: #D99475;"></div>
-                    <div class="flex-fill rounded" style="height: 12px; background-color: #B97983;"></div>
+                    <h1 class="resultado-puntaje fw-bold mb-0" id="puntaje">
+                        0
+                    </h1>
+
+                    <p class="text-secondary mb-0">
+                        de 30 puntos
+                    </p>
+
                 </div>
 
-                <div class="d-flex justify-content-between small text-secondary">
-                    <span>0</span>
-                    <span>7</span>
-                    <span>14</span>
-                    <span>21</span>
-                    <span>30</span>
-                </div>
+                <!-- Interpretación -->
+                <div class="col-md-7">
 
-                <div class="mt-4 p-3 rounded-3" style="background-color: #E8F4F5;">
+                    <div class="resultado-informacion p-4 rounded-4">
 
-                    <strong>Tu rango de bienestar:</strong>
-                    <h5 class="mt-2 mb-0" id="nivelRango"></h5>
+                        <span class="small fw-semibold text-secondary">
+                            TU NIVEL DE BIENESTAR
+                        </span>
+
+                        <h3 class="fw-bold mt-2 mb-3" id="nivelRango"></h3>
+
+                        <div class="d-flex align-items-center gap-2 mb-3">
+
+                            <div class="resultado-detalle-icono">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+
+                            <h4 class="fw-bold mb-0" id="nivelTitulo"></h4>
+
+                        </div>
+
+                        <p class="mb-0" id="interpretacion"></p>
+
+                    </div>
 
                 </div>
 
             </div>
 
-            <h3 class="mt-3" id="nivelTitulo"></h3>
+        </div>
 
-            <p class="mt-3" id="interpretacion"></p>
+        <!-- Mensaje final -->
+        <div class="card resultado-mensaje shadow-sm mx-auto mt-4 p-4 text-center">
 
-            <p class="small text-secondary mt-3">
-                Este cuestionario ofrece una orientación general y no sustituye una evaluación profesional.
+            <div class="resultado-mensaje-icono mx-auto mb-3">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+
+            <h5 class="fw-bold">Recuerda cuidar de ti</h5>
+
+            <p class="text-secondary mb-0">
+                Reconocer cómo te sientes es un primer paso para prestar atención a tu bienestar emocional.
             </p>
 
-            <a href="index.html" class="btn text-white mt-3" style="background-color:#315C75;">
+        </div>
+
+        <!-- Aviso -->
+        <p class="text-secondary small text-center mt-4">
+            Este cuestionario ofrece una orientación general y no sustituye una evaluación profesional.
+        </p>
+
+        <!-- Regresar -->
+        <div class="text-center mt-4">
+
+            <a href="index.html" class="btn btn-resultado px-4 py-2">
+                <i class="fa-solid fa-house me-2"></i>
                 Volver al inicio
             </a>
 
         </div>
 
-    </div>
+    </main>
+
     <script>
         const respuestasUsuario = <?php echo json_encode($respuestas); ?>;
     </script>
 
     <script src="js/resultado.js"></script>
+
 </body>
 </html>

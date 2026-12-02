@@ -28,16 +28,16 @@ fetch("php/obtener_estadisticas.php")
                     ],
 
                     backgroundColor: [
-                        "#80B8A5",
-                        "#E6C878",
-                        "#D99475",
-                        "#B97983"
+                        "#95d7b5",
+                        "#fdd578",
+                        "#fa9961",
+                        "#f998b3"
                     ]
                 }]
             }
         });
 
-       // Crear la gráfica de porcentajes por bloque
+        // Crear la gráfica de porcentajes por bloque
         new Chart(document.getElementById("graficaPorcentajes"), {
             type: "bar",
 
@@ -57,9 +57,9 @@ fetch("php/obtener_estadisticas.php")
                     ],
 
                     backgroundColor: [
-                        "#80B8A5",
-                        "#E6C878",
-                        "#D99475"
+                        "#75adfa",
+                        "#95d7b5",
+                        "#fdd578"
                     ],
 
                     borderRadius: 8
