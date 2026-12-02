@@ -1,13 +1,14 @@
+ // solicitar las estadisticas generales al archivo PHP
 fetch("php/obtener_estadisticas.php")
     .then(respuesta => respuesta.json())
     .then(datos => {
 
-        // Mostrar total y promedio
+        // mostrar el total de participantes y el promedio general
         document.getElementById("totalParticipantes").textContent = datos.total;
 
         document.getElementById("promedioGeneral").textContent = datos.promedio;
 
-        // Crear la gráfica de participantes
+        // crear la grafica con la cantidad de participantes por nivel
         new Chart(document.getElementById("graficaNiveles"), {
             type: "doughnut",
 
@@ -27,6 +28,7 @@ fetch("php/obtener_estadisticas.php")
                         datos.alto
                     ],
 
+                    // asignar un color diferente a cada nivel
                     backgroundColor: [
                         "#95d7b5",
                         "#fdd578",
@@ -37,7 +39,7 @@ fetch("php/obtener_estadisticas.php")
             }
         });
 
-        // Crear la gráfica de porcentajes por bloque
+        // crear la grafica con los porcentajes promedio de cada bloque
         new Chart(document.getElementById("graficaPorcentajes"), {
             type: "bar",
 
@@ -56,6 +58,7 @@ fetch("php/obtener_estadisticas.php")
                         datos.bloque3
                     ],
 
+                    // asignar un color a cada bloque y redondear las esquinas de las barras
                     backgroundColor: [
                         "#75adfa",
                         "#95d7b5",
@@ -66,6 +69,7 @@ fetch("php/obtener_estadisticas.php")
                 }]
             },
 
+            // configurar la escala vertical de la grafica
             options: {
                 scales: {
                     y: {
@@ -77,6 +81,8 @@ fetch("php/obtener_estadisticas.php")
         });
 
     })
+
+    // mostrar un aviso si ocurre un error al cargar las estadisticas
     .catch(() => {
         alert("No se pudieron cargar las estadísticas.");
     });

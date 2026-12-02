@@ -1,3 +1,4 @@
+/* colores del proyecto */
 
 :root {
     --rosa: #f998b3;
@@ -17,119 +18,20 @@
     --morado-claro: #E9DFFF;
 }
 
+
+/* estilos generales */
+
 body {
     background-color: var(--crema);
     font-family: 'Poppins', sans-serif;
-}
-
-.navbar {
-    background-color: white;
-}
-
-.navbar-brand,
-.nav-link {
-    color: var(--texto);
-}
-
-.nav-link {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.nav-link:hover {
-    color: var(--morado);
-}
-
-.portada {
-    width: 100%;
-    min-height: 650px;
-    background-image: url("../img/fondo_inicio1.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.portada .container {
-    padding-bottom: 0 !important;
-}
-
-.portada .row {
-    min-height: 650px;
-}
-
-.titulo {
-    color: var(--texto);
-    font-weight: 800;
-    line-height: 0.95;
 }
 
 .text-secondary {
     color: var(--texto) !important;
 }
 
-.orden-izquierdo {
-    transform: translateY(-150px);
-}
 
-.columna-gif {
-    position: relative;
-    align-self: stretch;
-    z-index: 1;
-}
-
-.gif {
-    position: absolute;
-    bottom: 0;
-    left: -30%;
-    width: 160%;
-    margin: 0;
-}
-
-.gif img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.orden-izquierdo,
-.orden-derecho {
-    position: relative;
-    z-index: 2;
-    transform: translateY(60px);
-}
-
-.introduccion {
-    color: var(--texto);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-.seccion-informacion {
-    background-color: var(--menta);
-}
-
-.seccion-videos {
-    background-image: url("../img/fondo_video.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: var(--texto);
-}
-
-.seccion-cuestionario {
-    background-color: var(--verde);
-}
-
-.seccion-estadisticas {
-    background-color: var(--amarillo);
-}
-
-.card-img-top {
-    height: 220px;
-    object-fit: cover;
-}
-
-/* Etiquetas de colores */
+/* etiquetas de colores */
 
 .etiqueta {
     display: inline-block;
@@ -174,7 +76,8 @@ body {
     color: var(--morado);
 }
 
-/* Botones */
+
+/* estilos de botones */
 
 .btn-cuestionario {
     background-color: var(--morado);
@@ -187,13 +90,148 @@ body {
     color: white;
 }
 
-/* Tarjeta de opinión */
+.btn-morado {
+    background: var(--morado-profundo);
+    color: white;
+    border: none;
+}
+
+.btn-morado:hover {
+    background: var(--morado-oscuro);
+    color: white;
+}
+
+.btn-outline-morado {
+    color: var(--morado-profundo);
+    border-color: var(--morado-medio);
+}
+
+.btn-outline-morado:hover {
+    background: var(--morado-profundo);
+    color: white;
+}
+
+
+/* pagina de inicio */
+
+.navbar {
+    background-color: white;
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--texto);
+}
+
+.nav-link {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: var(--morado);
+}
+
+
+/* portada del inicio */
+
+.portada {
+    width: 100%;
+    min-height: 650px;
+    background-image: url("../img/fondo_inicio1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.portada .container {
+    padding-bottom: 0 !important;
+}
+
+.portada .row {
+    min-height: 650px;
+}
+
+.titulo {
+    color: var(--texto);
+    font-weight: 800;
+    line-height: 0.95;
+}
+
+.orden-izquierdo {
+    transform: translateY(-150px);
+}
+
+.columna-gif {
+    position: relative;
+    align-self: stretch;
+    z-index: 1;
+}
+
+.gif {
+    position: absolute;
+    bottom: 0;
+    left: -30%;
+    width: 160%;
+    margin: 0;
+}
+
+.gif img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.orden-izquierdo,
+.orden-derecho {
+    position: relative;
+    z-index: 2;
+    transform: translateY(60px);
+}
+
+.introduccion {
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* secciones del inicio */
+
+.seccion-informacion {
+    background-color: var(--menta);
+}
+
+.seccion-videos {
+    background-image: url("../img/fondo_video.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--texto);
+}
+
+.seccion-cuestionario {
+    background-color: var(--verde);
+}
+
+.seccion-estadisticas {
+    background-color: var(--amarillo);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+
+/* tarjeta de opinion */
 
 .caja-opinion {
     background-color: var(--crema);
 }
 
-/* Carrusel */
+
+/* carrusel */
 
 .control-carrusel {
     background-color: var(--morado);
@@ -204,6 +242,9 @@ body {
 .carousel-indicators [data-bs-target] {
     background-color: var(--morado);
 }
+
+
+/* pagina del cuestionario */
 
 .encabezado {
     background-image: url("../img/fondo_cuestionario1.png");
@@ -262,26 +303,8 @@ body {
     padding-left: 15px;
 }
 
-.btn-morado {
-    background: var(--morado-profundo);
-    color: white;
-    border: none;
-}
 
-.btn-morado:hover {
-    background: var(--morado-oscuro);
-    color: white;
-}
-
-.btn-outline-morado {
-    color: var(--morado-profundo);
-    border-color: var(--morado-medio);
-}
-
-.btn-outline-morado:hover {
-    background: var(--morado-profundo);
-    color: white;
-}
+/* pagina de estadisticas generales*/
 
 .tarjeta-estadistica,
 .tarjeta-grafica {
@@ -335,7 +358,7 @@ body {
 }
 
 
-/* Resultado individual */
+/* pagina de resultado individual */
 
 .resultado-principal,
 .resultado-mensaje {
@@ -401,7 +424,7 @@ body {
 }
 
 
-
+/* ajustes para celulares */
 
 @media (max-width: 767px) {
 

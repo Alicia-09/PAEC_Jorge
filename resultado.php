@@ -1,38 +1,46 @@
-
 <?php
 
+// iniciar la sesion para recuperar el token del resultado
 session_start();
 
+// conectar con la base de datos
 require_once "php/conexion.php";
 
-// Comprobar que exista un resultado
+// comprobar que exista un resultado
 if (!isset($_SESSION["token_resultado"])) {
     die("No hay ningún resultado disponible.");
 }
 
-// Buscar las respuestas del participante
+// obtener el token guardado en la sesion
 $token = $_SESSION["token_resultado"];
 
+// buscar las respuestas del participante en la base de datos
 $sql = "SELECT pregunta1, pregunta2, pregunta3, pregunta4, pregunta5,
                pregunta6, pregunta7, pregunta8, pregunta9, pregunta10
         FROM participantes
         WHERE token_resultado = ?";
 
+// preparar la consulta para buscar las respuestas
 $consulta = mysqli_prepare($conexion, $sql);
 
+// enviar el token como dato de busqueda
 mysqli_stmt_bind_param($consulta, "s", $token);
 
+// ejecutar la consulta
 mysqli_stmt_execute($consulta);
 
+// obtener el resultado de la consulta
 $resultado = mysqli_stmt_get_result($consulta);
 
+// guardar las respuestas encontradas
 $datos = mysqli_fetch_assoc($resultado);
 
+// comprobar que se hayan encontrado las respuestas
 if (!$datos) {
     die("No se encontraron las respuestas.");
 }
 
-// Preparar las respuestas para JavaScript
+// convertir las respuestas en numeros y preparar el arreglo para javascript
 $respuestas = array_map("intval", array_values($datos));
 
 ?>
@@ -40,10 +48,12 @@ $respuestas = array_map("intval", array_values($datos));
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- configuracion de la pagina -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi resultado</title>
 
+    <!-- archivos de bootstrap, fuentes, estilos e iconos -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,9 +66,10 @@ $respuestas = array_map("intval", array_values($datos));
 
 <body>
 
+    <!-- contenido principal del resultado -->
     <main class="container py-5">
 
-        <!-- Encabezado -->
+        <!-- encabezado de la pagina -->
         <div class="text-center mb-5">
 
             <span class="etiqueta etiqueta-azul d-inline-block mb-3">
@@ -73,12 +84,12 @@ $respuestas = array_map("intval", array_values($datos));
 
         </div>
 
-        <!-- Resultado principal -->
+        <!-- tarjeta principal con el resultado del participante -->
         <div class="card resultado-principal shadow-sm mx-auto p-4 p-md-5">
 
             <div class="row align-items-center g-4">
 
-                <!-- Puntaje -->
+                <!-- seccion donde se muestra el puntaje -->
                 <div class="col-md-5 text-center">
 
                     <div class="resultado-icono mx-auto mb-3">
@@ -89,6 +100,7 @@ $respuestas = array_map("intval", array_values($datos));
                         TU PUNTAJE
                     </p>
 
+                    <!-- espacio donde javascript muestra el puntaje obtenido -->
                     <h1 class="resultado-puntaje fw-bold mb-0" id="puntaje">
                         0
                     </h1>
@@ -99,7 +111,7 @@ $respuestas = array_map("intval", array_values($datos));
 
                 </div>
 
-                <!-- Interpretación -->
+                <!-- seccion donde se muestra la interpretacion del resultado -->
                 <div class="col-md-7">
 
                     <div class="resultado-informacion p-4 rounded-4">
@@ -108,6 +120,7 @@ $respuestas = array_map("intval", array_values($datos));
                             TU NIVEL DE BIENESTAR
                         </span>
 
+                        <!-- espacios que javascript utiliza para mostrar el nivel y su descripcion -->
                         <h3 class="fw-bold mt-2 mb-3" id="nivelRango"></h3>
 
                         <div class="d-flex align-items-center gap-2 mb-3">
@@ -130,7 +143,7 @@ $respuestas = array_map("intval", array_values($datos));
 
         </div>
 
-        <!-- Mensaje final -->
+        <!-- mensaje final para el participante -->
         <div class="card resultado-mensaje shadow-sm mx-auto mt-4 p-4 text-center">
 
             <div class="resultado-mensaje-icono mx-auto mb-3">
@@ -145,12 +158,12 @@ $respuestas = array_map("intval", array_values($datos));
 
         </div>
 
-        <!-- Aviso -->
+        <!-- aviso sobre el uso del cuestionario -->
         <p class="text-secondary small text-center mt-4">
             Este cuestionario ofrece una orientación general y no sustituye una evaluación profesional.
         </p>
 
-        <!-- Regresar -->
+        <!-- boton para regresar a la pagina principal -->
         <div class="text-center mt-4">
 
             <a href="index.html" class="btn btn-resultado px-4 py-2">
@@ -162,10 +175,12 @@ $respuestas = array_map("intval", array_values($datos));
 
     </main>
 
+    <!-- enviar las respuestas de php a javascript -->
     <script>
         const respuestasUsuario = <?php echo json_encode($respuestas); ?>;
     </script>
 
+    <!-- archivo que calcula y muestra el resultado individual -->
     <script src="js/resultado.js"></script>
 
 </body>
