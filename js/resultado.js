@@ -1,6 +1,3 @@
-// obtener las respuestas del usuario
-const respuestasUsuario = respuestasUsuario;
-
 // iniciar el puntaje en cero
 let puntajeTotal = 0;
 
