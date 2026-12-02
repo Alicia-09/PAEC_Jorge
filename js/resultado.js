@@ -1,38 +1,38 @@
 // obtener las respuestas del usuario
-const respuestas = respuestasUsuario;
+const respuestasUsuario = respuestasUsuario;
 
 // iniciar el puntaje en cero
-let puntaje = 0;
+let puntajeTotal = 0;
 
 // sumar todas las respuestas para obtener el puntaje total
-for (let i = 0; i < respuestas.length; i++) {
-    puntaje += respuestas[i];
+for (let numeroRespuesta = 0; numeroRespuesta < respuestasUsuario.length; numeroRespuesta++) {
+    puntajeTotal += respuestasUsuario[numeroRespuesta];
 }
 
 // crear las variables para guardar el nivel y su interpretacion
-let nivel = "";
-let interpretacion = "";
+let nivelBienestar = "";
+let interpretacionResultado = "";
 
 // determinar el nivel de bienestar segun el puntaje obtenido
-if (puntaje <= 7) {
-    nivel = "Bienestar estable";
-    interpretacion = "Tu resultado indica un bienestar emocional estable. Continúa cuidando tus hábitos y manteniendo actividades que te hagan sentir bien.";
+if (puntajeTotal <= 7) {
+    nivelBienestar = "Bienestar estable";
+    interpretacionResultado = "Tu resultado indica un bienestar emocional estable. Continúa cuidando tus hábitos y manteniendo actividades que te hagan sentir bien.";
 
-} else if (puntaje <= 14) {
-    nivel = "Malestar leve";
-    interpretacion = "Tu resultado refleja un malestar leve. Puede ser útil prestar atención al descanso, organizar tus actividades y dedicar tiempo al autocuidado.";
+} else if (puntajeTotal <= 14) {
+    nivelBienestar = "Malestar leve";
+    interpretacionResultado = "Tu resultado refleja un malestar leve. Puede ser útil prestar atención al descanso, organizar tus actividades y dedicar tiempo al autocuidado.";
 
-} else if (puntaje <= 21) {
-    nivel = "Malestar moderado";
-    interpretacion = "Tu resultado refleja un malestar moderado. Considera hablar con alguien de confianza y buscar orientación psicológica si lo necesitas.";
+} else if (puntajeTotal <= 21) {
+    nivelBienestar = "Malestar moderado";
+    interpretacionResultado = "Tu resultado refleja un malestar moderado. Considera hablar con alguien de confianza y buscar orientación psicológica si lo necesitas.";
 
 } else {
-    nivel = "Malestar alto";
-    interpretacion = "Tu resultado refleja un malestar alto. Es recomendable buscar apoyo de un profesional de salud mental y hablar con una persona adulta de confianza.";
+    nivelBienestar = "Malestar alto";
+    interpretacionResultado = "Tu resultado refleja un malestar alto. Es recomendable buscar apoyo de un profesional de salud mental y hablar con una persona adulta de confianza.";
 }
 
 // mostrar el puntaje, el nivel y la interpretacion en la pagina
-document.getElementById("puntaje").textContent = puntaje;
-document.getElementById("nivelRango").textContent = nivel;
-document.getElementById("nivelTitulo").textContent = nivel;
-document.getElementById("interpretacion").textContent = interpretacion;
+document.getElementById("puntaje").textContent = puntajeTotal;
+document.getElementById("nivelRango").textContent = nivelBienestar;
+document.getElementById("nivelTitulo").textContent = nivelBienestar;
+document.getElementById("interpretacion").textContent = interpretacionResultado;

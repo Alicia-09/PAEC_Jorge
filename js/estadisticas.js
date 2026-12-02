@@ -1,12 +1,12 @@
- // solicitar las estadisticas generales al archivo PHP
+// solicitar las estadisticas generales al archivo PHP
 fetch("php/obtener_estadisticas.php")
-    .then(respuesta => respuesta.json())
-    .then(datos => {
+    .then(respuestaServidor => respuestaServidor.json())
+    .then(estadisticasGenerales => {
 
         // mostrar el total de participantes y el promedio general
-        document.getElementById("totalParticipantes").textContent = datos.total;
+        document.getElementById("totalParticipantes").textContent = estadisticasGenerales.total;
 
-        document.getElementById("promedioGeneral").textContent = datos.promedio;
+        document.getElementById("promedioGeneral").textContent = estadisticasGenerales.promedio;
 
         // crear la grafica con la cantidad de participantes por nivel
         new Chart(document.getElementById("graficaNiveles"), {
@@ -22,10 +22,10 @@ fetch("php/obtener_estadisticas.php")
 
                 datasets: [{
                     data: [
-                        datos.estable,
-                        datos.leve,
-                        datos.moderado,
-                        datos.alto
+                        estadisticasGenerales.estable,
+                        estadisticasGenerales.leve,
+                        estadisticasGenerales.moderado,
+                        estadisticasGenerales.alto
                     ],
 
                     // asignar un color diferente a cada nivel
@@ -53,9 +53,9 @@ fetch("php/obtener_estadisticas.php")
                 datasets: [{
                     label: "Porcentaje",
                     data: [
-                        datos.bloque1,
-                        datos.bloque2,
-                        datos.bloque3
+                        estadisticasGenerales.bloque1,
+                        estadisticasGenerales.bloque2,
+                        estadisticasGenerales.bloque3
                     ],
 
                     // asignar un color a cada bloque y redondear las esquinas de las barras

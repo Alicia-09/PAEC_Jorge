@@ -1,10 +1,11 @@
+
 <?php
 
 // incluir el archivo que realiza la conexion con la base de datos
 require_once "conexion.php";
 
 // consultar los datos generales de todos los participantes
-$sql = "SELECT
+$consultaSQL = "SELECT
     COUNT(*) AS total,
     SUM(puntaje_total BETWEEN 0 AND 7) AS estable,
     SUM(puntaje_total BETWEEN 8 AND 14) AS leve,
@@ -19,29 +20,29 @@ $sql = "SELECT
     FROM participantes";
 
 // ejecutar la consulta en la base de datos
-$consulta = mysqli_query($conexion, $sql);
+$resultadoConsulta = mysqli_query($conexion, $consultaSQL);
 
 // obtener los datos encontrados en forma de arreglo
-$datos = mysqli_fetch_assoc($consulta);
+$datosParticipantes = mysqli_fetch_assoc($resultadoConsulta);
 
 // organizar las estadisticas en un arreglo para enviarlas a javascript
-$estadisticas = [
-    "total" => $datos["total"],
-    "estable" => $datos["estable"],
-    "leve" => $datos["leve"],
-    "moderado" => $datos["moderado"],
-    "alto" => $datos["alto"],
-    "promedio" => round($datos["promedio"], 2),
+$estadisticasGenerales = [
+    "total" => $datosParticipantes["total"],
+    "estable" => $datosParticipantes["estable"],
+    "leve" => $datosParticipantes["leve"],
+    "moderado" => $datosParticipantes["moderado"],
+    "alto" => $datosParticipantes["alto"],
+    "promedio" => round($datosParticipantes["promedio"], 2),
 
-    "bloque1" => round($datos["bloque1"], 2),
-    "bloque2" => round($datos["bloque2"], 2),
-    "bloque3" => round($datos["bloque3"], 2)
+    "bloque1" => round($datosParticipantes["bloque1"], 2),
+    "bloque2" => round($datosParticipantes["bloque2"], 2),
+    "bloque3" => round($datosParticipantes["bloque3"], 2)
 ];
 
 // indicar que los datos se enviaran en formato json
 header("Content-Type: application/json");
 
 // convertir el arreglo a json y enviarlo como respuesta
-echo json_encode($estadisticas);
+echo json_encode($estadisticasGenerales);
 
 ?>

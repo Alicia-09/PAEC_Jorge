@@ -12,38 +12,39 @@ if (!isset($_SESSION["token_resultado"])) {
 }
 
 // obtener el token guardado en la sesion
-$token = $_SESSION["token_resultado"];
+$tokenResultado = $_SESSION["token_resultado"];
 
 // buscar las respuestas del participante en la base de datos
-$sql = "SELECT pregunta1, pregunta2, pregunta3, pregunta4, pregunta5,
-               pregunta6, pregunta7, pregunta8, pregunta9, pregunta10
-        FROM participantes
-        WHERE token_resultado = ?";
+$consultaSQL = "SELECT pregunta1, pregunta2, pregunta3, pregunta4, pregunta5,
+                       pregunta6, pregunta7, pregunta8, pregunta9, pregunta10
+                FROM participantes
+                WHERE token_resultado = ?";
 
 // preparar la consulta para buscar las respuestas
-$consulta = mysqli_prepare($conexion, $sql);
+$resultadoConsulta = mysqli_prepare($conexion, $consultaSQL);
 
 // enviar el token como dato de busqueda
-mysqli_stmt_bind_param($consulta, "s", $token);
+mysqli_stmt_bind_param($resultadoConsulta, "s", $tokenResultado);
 
 // ejecutar la consulta
-mysqli_stmt_execute($consulta);
+mysqli_stmt_execute($resultadoConsulta);
 
 // obtener el resultado de la consulta
-$resultado = mysqli_stmt_get_result($consulta);
+$datosConsulta = mysqli_stmt_get_result($resultadoConsulta);
 
 // guardar las respuestas encontradas
-$datos = mysqli_fetch_assoc($resultado);
+$respuestasEncontradas = mysqli_fetch_assoc($datosConsulta);
 
 // comprobar que se hayan encontrado las respuestas
-if (!$datos) {
+if (!$respuestasEncontradas) {
     die("No se encontraron las respuestas.");
 }
 
 // convertir las respuestas en numeros y preparar el arreglo para javascript
-$respuestas = array_map("intval", array_values($datos));
+$respuestasJS = array_map("intval", array_values($respuestasEncontradas));
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="es">
@@ -177,7 +178,7 @@ $respuestas = array_map("intval", array_values($datos));
 
     <!-- enviar las respuestas de php a javascript -->
     <script>
-        const respuestasUsuario = <?php echo json_encode($respuestas); ?>;
+        const respuestasUsuario = <?php echo json_encode($respuestasJS); ?>;
     </script>
 
     <!-- archivo que calcula y muestra el resultado individual -->
