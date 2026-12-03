@@ -7,7 +7,10 @@ formularioCuestionario.addEventListener("submit", function(evento) {
     // iniciar la variable indicando que todas las preguntas estan respondidas
     let todasLasPreguntasRespondidas = true;
 
-    // recorrer las 10 preguntas para comprobar que todas tengan una respuesta
+    // guardar las respuestas seleccionadas
+    let respuestasUsuario = [];
+
+    // comprobar las 10 preguntas
     for (let numeroPregunta = 1; numeroPregunta <= 10; numeroPregunta++) {
 
         // buscar la respuesta seleccionada de cada pregunta
@@ -15,19 +18,27 @@ formularioCuestionario.addEventListener("submit", function(evento) {
             'input[name="pregunta' + numeroPregunta + '"]:checked'
         );
 
-        // comprobar si la pregunta no tiene ninguna respuesta seleccionada
+        // comprobar si falta alguna respuesta
         if (respuestaSeleccionada === null) {
             todasLasPreguntasRespondidas = false;
             break;
         }
+
+        // guardar la respuesta como numero
+        respuestasUsuario.push(Number(respuestaSeleccionada.value));
     }
 
-    // evitar el envio del formulario si falta alguna respuesta
+    // evitar el envio si falta alguna respuesta
     if (!todasLasPreguntasRespondidas) {
         evento.preventDefault();
 
-        // mostrar un aviso para que el usuario complete todas las preguntas
         alert("Por favor, responde todas las preguntas antes de continuar.");
+
+    } else {
+
+        // guardar las respuestas temporalmente en el navegador
+        sessionStorage.setItem("respuestasUsuario", JSON.stringify(respuestasUsuario));
+
     }
 
 });

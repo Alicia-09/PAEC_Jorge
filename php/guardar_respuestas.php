@@ -1,32 +1,26 @@
-
 <?php
 
-// iniciar la sesion para guardar el token del resultado
-session_start();
-
-// incluir el archivo que realiza la conexion con la base de datos
+// conectar con la base de datos
 require_once "conexion.php";
 
-// comprobar que llegaron las 10 respuestas
-$respuestasUsuario = [];
+// guardar las respuestas del formulario
+$respuestasUsuario = [
+    (int) $_POST["pregunta1"],
+    (int) $_POST["pregunta2"],
+    (int) $_POST["pregunta3"],
+    (int) $_POST["pregunta4"],
+    (int) $_POST["pregunta5"],
+    (int) $_POST["pregunta6"],
+    (int) $_POST["pregunta7"],
+    (int) $_POST["pregunta8"],
+    (int) $_POST["pregunta9"],
+    (int) $_POST["pregunta10"]
+];
 
-for ($numeroPregunta = 1; $numeroPregunta <= 10; $numeroPregunta++) {
-
-    // verificar que cada respuesta exista y tenga un valor permitido
-    if (!isset($_POST["pregunta" . $numeroPregunta]) ||
-        !in_array($_POST["pregunta" . $numeroPregunta], ["0", "1", "2", "3"], true)) {
-
-        die("Debes responder correctamente todas las preguntas.");
-    }
-
-    // guardar cada respuesta como un numero entero
-    $respuestasUsuario[] = (int) $_POST["pregunta" . $numeroPregunta];
-}
-
-// calcular el puntaje total sumando las respuestas
+// calcular el puntaje total
 $puntajeTotal = array_sum($respuestasUsuario);
 
-// determinar el nivel de bienestar segun el puntaje obtenido
+// determinar el nivel de bienestar
 if ($puntajeTotal <= 7) {
     $nivelBienestar = "Bienestar estable";
 } elseif ($puntajeTotal <= 14) {
@@ -37,25 +31,20 @@ if ($puntajeTotal <= 7) {
     $nivelBienestar = "Malestar alto";
 }
 
-// crear un codigo privado para consultar el resultado
-$tokenResultado = bin2hex(random_bytes(32));
-
-// preparar la consulta para guardar las respuestas y el resultado en la base de datos
+// preparar la consulta para guardar los datos
 $consultaSQL = "INSERT INTO participantes (
-    token_resultado, pregunta1, pregunta2, pregunta3,
-    pregunta4, pregunta5, pregunta6, pregunta7,
-    pregunta8, pregunta9, pregunta10,
+    pregunta1, pregunta2, pregunta3, pregunta4, pregunta5,
+    pregunta6, pregunta7, pregunta8, pregunta9, pregunta10,
     puntaje_total, nivel_bienestar
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-// preparar la consulta antes de enviar los datos
+// preparar la consulta
 $resultadoConsulta = mysqli_prepare($conexion, $consultaSQL);
 
 // relacionar los datos con los espacios de la consulta
 mysqli_stmt_bind_param(
     $resultadoConsulta,
-    "siiiiiiiiiiis",
-    $tokenResultado,
+    "iiiiiiiiiiis",
     $respuestasUsuario[0],
     $respuestasUsuario[1],
     $respuestasUsuario[2],
@@ -70,22 +59,18 @@ mysqli_stmt_bind_param(
     $nivelBienestar
 );
 
-// ejecutar la consulta para guardar los datos
+// guardar los datos en la base de datos
 if (mysqli_stmt_execute($resultadoConsulta)) {
 
-    // guardar el token en la sesion para consultar el resultado individual
-    $_SESSION["token_resultado"] = $tokenResultado;
-
     // enviar al usuario a la pagina de resultado
-    header("Location: ../resultado.php");
+    header("Location: ../resultado.html");
     exit;
 
 } else {
-    // mostrar un mensaje si ocurre un error al guardar las respuestas
-    echo "Ocurrió un error al guardar tus respuestas.";
+    echo "Ocurri un error al guardar tus respuestas.";
 }
 
-// cerrar la consulta y la conexion con la base de datos
+// cerrar la consulta y la conexion
 mysqli_stmt_close($resultadoConsulta);
 mysqli_close($conexion);
 

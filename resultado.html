@@ -1,51 +1,3 @@
-<?php
-
-// iniciar la sesion para recuperar el token del resultado
-session_start();
-
-// conectar con la base de datos
-require_once "php/conexion.php";
-
-// comprobar que exista un resultado
-if (!isset($_SESSION["token_resultado"])) {
-    die("No hay ningún resultado disponible.");
-}
-
-// obtener el token guardado en la sesion
-$tokenResultado = $_SESSION["token_resultado"];
-
-// buscar las respuestas del participante en la base de datos
-$consultaSQL = "SELECT pregunta1, pregunta2, pregunta3, pregunta4, pregunta5,
-                       pregunta6, pregunta7, pregunta8, pregunta9, pregunta10
-                FROM participantes
-                WHERE token_resultado = ?";
-
-// preparar la consulta para buscar las respuestas
-$resultadoConsulta = mysqli_prepare($conexion, $consultaSQL);
-
-// enviar el token como dato de busqueda
-mysqli_stmt_bind_param($resultadoConsulta, "s", $tokenResultado);
-
-// ejecutar la consulta
-mysqli_stmt_execute($resultadoConsulta);
-
-// obtener el resultado de la consulta
-$datosConsulta = mysqli_stmt_get_result($resultadoConsulta);
-
-// guardar las respuestas encontradas
-$respuestasEncontradas = mysqli_fetch_assoc($datosConsulta);
-
-// comprobar que se hayan encontrado las respuestas
-if (!$respuestasEncontradas) {
-    die("No se encontraron las respuestas.");
-}
-
-// convertir las respuestas en numeros y preparar el arreglo para javascript
-$respuestasJS = array_map("intval", array_values($respuestasEncontradas));
-
-?>
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -175,11 +127,6 @@ $respuestasJS = array_map("intval", array_values($respuestasEncontradas));
         </div>
 
     </main>
-
-    <!-- enviar las respuestas de php a javascript -->
-    <script>
-        const respuestasUsuario = <?php echo json_encode($respuestasJS); ?>;
-    </script>
 
     <!-- archivo que calcula y muestra el resultado individual -->
     <script src="js/resultado.js"></script>
