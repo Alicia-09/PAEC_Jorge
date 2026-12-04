@@ -1,11 +1,12 @@
 <?php
 
-// conectar con la base de datos usando el servidor, usuario, contraseña, nombre y puerto
-$conexion = mysqli_connect("localhost", "root", "", "cuestionario_bienestar")
-    or die("Problemas con la conexión");
+$conexion = mysqli_connect(
+    "localhost",
+    "lhymnkhl_cuestionario_emociones",
+    "ymRmUyg2Wg2JXAFL6zhC",
+    "lhymnkhl_cuestionario_emociones"
+) or die("Problemas con la conexión");
 
-// establecer la codificacion para guardar y mostrar correctamente los caracteres especiales
 mysqli_set_charset($conexion, "utf8mb4");
 
 ?>
-  
