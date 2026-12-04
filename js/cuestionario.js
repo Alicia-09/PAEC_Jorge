@@ -1,10 +1,10 @@
 // obtener el formulario del cuestionario
 const formularioCuestionario = document.getElementById("formularioCuestionario");
 
-// comprobar las respuestas cuando el usuario intenta enviar el formulario
+// comprobar las respuestas cuando el usuario intenta enviar el formulario, cuando sucede ejecuta lo demas
 formularioCuestionario.addEventListener("submit", function(evento) {
 
-    // iniciar la variable indicando que todas las preguntas estan respondidas
+    // crea la variable indicando que todas las preguntas estan respondidas
     let todasLasPreguntasRespondidas = true;
 
     // guardar las respuestas seleccionadas
